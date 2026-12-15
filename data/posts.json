@@ -28,6 +28,10 @@
   {
    "id": "cmxpd4krn",
    "name": "卓素材"
+  },
+  {
+   "id": "cmxpd5po4",
+   "name": "TRPGシナリオ"
   }
  ],
  "posts": [
@@ -42,7 +46,7 @@
    "video": false,
    "postedAt": "2026-12-13T07:30:57.000Z",
    "savedAt": "2026-12-15T23:59:07.244Z",
-   "category": "inbox",
+   "category": "cmxpd5po4",
    "read": false,
    "readAt": null
   },
