@@ -28,6 +28,25 @@
  ],
  "posts": [
   {
+   "id": "2132144876750004257",
+   "url": "https://x.com/ummo_ummo/status/2132144876750004257",
+   "author": "Ummit",
+   "handle": "ummo_ummo",
+   "avatar": "https://pbs.twimg.com/profile_images/685992241811214337/dPB4NDUZ_normal.jpg",
+   "text": "先月はSplatoon3のプレイ録画解析ツールをポチポチ作ってたんだけど、もっとすごいのがあるじゃん！\nhttps://sendou.ink のScanner機能。キャプチャボードがPCに繋がっていればブラウザから起動して自動解析、私が目指していたデータの殆どが取得できて、かなり正確。登録も不要。端的にすごい。",
+   "images": [
+    "https://pbs.twimg.com/media/HZbl9tDbgAAJ398?format=jpg&name=large",
+    "https://pbs.twimg.com/media/HZbmAodbkAA6Z17?format=jpg&name=large",
+    "https://pbs.twimg.com/media/HZbmH9PacAA0D0A?format=jpg&name=large"
+   ],
+   "video": false,
+   "postedAt": "2026-12-13T16:05:26.000Z",
+   "savedAt": "2026-12-15T23:58:00.639Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2132244399203717571",
    "url": "https://x.com/holyholyna/status/2132244399203717571",
    "author": "玲",
