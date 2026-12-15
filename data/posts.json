@@ -24,6 +24,10 @@
   {
    "id": "cmxpcy72c",
    "name": "スプラ3"
+  },
+  {
+   "id": "cmxpd4krn",
+   "name": "卓素材"
   }
  ],
  "posts": [
@@ -43,7 +47,7 @@
    "video": false,
    "postedAt": "2026-12-13T10:00:00.000Z",
    "savedAt": "2026-12-15T23:58:40.009Z",
-   "category": "inbox",
+   "category": "cmxpd4krn",
    "read": false,
    "readAt": null
   },
