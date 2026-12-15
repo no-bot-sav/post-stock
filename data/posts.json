@@ -20,6 +20,10 @@
   {
    "id": "keep",
    "name": "保存版"
+  },
+  {
+   "id": "cmxpcy72c",
+   "name": "スプラ3"
   }
  ],
  "posts": [
@@ -36,7 +40,7 @@
    "video": true,
    "postedAt": "2026-04-30T08:17:44.000Z",
    "savedAt": "2026-12-15T23:53:43.346Z",
-   "category": "inbox",
+   "category": "cmxpcy72c",
    "read": false,
    "readAt": null
   }
