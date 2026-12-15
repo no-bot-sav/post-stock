@@ -1,11 +1,44 @@
 {
  "version": 1,
  "categories": [
-  { "id": "inbox", "name": "未分類" },
-  { "id": "later", "name": "あとで読む" },
-  { "id": "ref", "name": "参考" },
-  { "id": "idea", "name": "ネタ" },
-  { "id": "keep", "name": "保存版" }
+  {
+   "id": "inbox",
+   "name": "未分類"
+  },
+  {
+   "id": "later",
+   "name": "あとで読む"
+  },
+  {
+   "id": "ref",
+   "name": "参考"
+  },
+  {
+   "id": "idea",
+   "name": "ネタ"
+  },
+  {
+   "id": "keep",
+   "name": "保存版"
+  }
  ],
- "posts": []
+ "posts": [
+  {
+   "id": "2049765130020487496",
+   "url": "https://x.com/Nautilus_o_rai/status/2049765130020487496",
+   "author": "らいo",
+   "handle": "Nautilus_o_rai",
+   "avatar": "https://pbs.twimg.com/profile_images/2122513621804888065/H_HI3vlV_normal.jpg",
+   "text": "【脳筋でもわかる！】対面の優先順位と心理戦【今日からフィジカルゴリラ】\n\nちょっと長いケド多分見る価値あります",
+   "images": [
+    "https://pbs.twimg.com/amplify_video_thumb/2049764141473402880/img/28XzLqN6OgbAQCE1.jpg"
+   ],
+   "video": true,
+   "postedAt": "2026-04-30T08:17:44.000Z",
+   "savedAt": "2026-12-15T23:53:43.346Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  }
+ ]
 }
