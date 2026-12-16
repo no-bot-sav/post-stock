@@ -52,6 +52,10 @@
   {
    "id": "cmxpdvztg",
    "name": "2434"
+  },
+  {
+   "id": "cmxpe3bgc",
+   "name": "作画"
   }
  ],
  "posts": [
@@ -70,7 +74,7 @@
    "video": false,
    "postedAt": "2026-12-04T00:06:17.000Z",
    "savedAt": "2026-12-16T00:25:41.544Z",
-   "category": "inbox",
+   "category": "cmxpe3bgc",
    "read": false,
    "readAt": null
   },
