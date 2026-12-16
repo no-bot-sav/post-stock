@@ -32,6 +32,10 @@
   {
    "id": "cmxpd5po4",
    "name": "TRPGシナリオ"
+  },
+  {
+   "id": "cmxpd6oil",
+   "name": "TRPG関連"
   }
  ],
  "posts": [
@@ -46,7 +50,7 @@
    "video": false,
    "postedAt": "2026-12-10T17:04:59.000Z",
    "savedAt": "2026-12-16T00:00:17.794Z",
-   "category": "inbox",
+   "category": "cmxpd6oil",
    "read": false,
    "readAt": null
   },
