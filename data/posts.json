@@ -36,6 +36,10 @@
   {
    "id": "cmxpd6oil",
    "name": "TRPG関連"
+  },
+  {
+   "id": "cmxpdd9uc",
+   "name": "卓デザイン"
   }
  ],
  "posts": [
@@ -56,7 +60,7 @@
    "video": false,
    "postedAt": "2026-12-11T11:04:29.000Z",
    "savedAt": "2026-12-16T00:05:25.961Z",
-   "category": "inbox",
+   "category": "cmxpdd9uc",
    "read": false,
    "readAt": null
   },
