@@ -44,6 +44,10 @@
   {
    "id": "cmxpdg8qo",
    "name": "サモラン"
+  },
+  {
+   "id": "cmxpdj0y7",
+   "name": "物欲"
   }
  ],
  "posts": [
@@ -60,7 +64,7 @@
    "video": false,
    "postedAt": "2026-12-09T07:49:17.000Z",
    "savedAt": "2026-12-16T00:09:49.975Z",
-   "category": "inbox",
+   "category": "cmxpdj0y7",
    "read": false,
    "readAt": null
   },
