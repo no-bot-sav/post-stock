@@ -56,6 +56,10 @@
   {
    "id": "cmxpe3bgc",
    "name": "作画"
+  },
+  {
+   "id": "cmxpe5783",
+   "name": "映画・ドラマ"
   }
  ],
  "posts": [
@@ -72,7 +76,7 @@
    "video": false,
    "postedAt": "2026-12-03T14:15:51.000Z",
    "savedAt": "2026-12-16T00:27:06.030Z",
-   "category": "inbox",
+   "category": "cmxpe5783",
    "read": false,
    "readAt": null
   },
