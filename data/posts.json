@@ -64,6 +64,10 @@
   {
    "id": "cmxpe8azs",
    "name": "デザイン"
+  },
+  {
+   "id": "cmxpephrb",
+   "name": "AI"
   }
  ],
  "posts": [
@@ -82,7 +86,7 @@
    "video": false,
    "postedAt": "2026-11-29T11:50:47.000Z",
    "savedAt": "2026-12-16T00:42:57.763Z",
-   "category": "inbox",
+   "category": "cmxpephrb",
    "read": false,
    "readAt": null
   },
