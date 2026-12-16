@@ -40,6 +40,10 @@
   {
    "id": "cmxpdd9uc",
    "name": "卓デザイン"
+  },
+  {
+   "id": "cmxpdg8qo",
+   "name": "サモラン"
   }
  ],
  "posts": [
@@ -56,7 +60,7 @@
    "video": true,
    "postedAt": "2026-12-10T10:13:45.000Z",
    "savedAt": "2026-12-16T00:07:45.144Z",
-   "category": "inbox",
+   "category": "cmxpdg8qo",
    "read": false,
    "readAt": null
   },
