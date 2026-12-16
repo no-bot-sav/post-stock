@@ -48,6 +48,10 @@
   {
    "id": "cmxpdj0y7",
    "name": "物欲"
+  },
+  {
+   "id": "cmxpdvztg",
+   "name": "2434"
   }
  ],
  "posts": [
@@ -67,7 +71,7 @@
    "video": false,
    "postedAt": "2026-12-05T03:53:15.000Z",
    "savedAt": "2026-12-16T00:20:00.576Z",
-   "category": "inbox",
+   "category": "cmxpdvztg",
    "read": false,
    "readAt": null
   },
