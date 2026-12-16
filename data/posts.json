@@ -60,6 +60,10 @@
   {
    "id": "cmxpe5783",
    "name": "映画・ドラマ"
+  },
+  {
+   "id": "cmxpe8azs",
+   "name": "デザイン"
   }
  ],
  "posts": [
@@ -95,7 +99,7 @@
    "video": false,
    "postedAt": "2026-12-02T12:37:19.000Z",
    "savedAt": "2026-12-16T00:29:30.702Z",
-   "category": "inbox",
+   "category": "cmxpe8azs",
    "read": false,
    "readAt": null
   },
