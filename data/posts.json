@@ -68,6 +68,10 @@
   {
    "id": "cmxpephrb",
    "name": "AI"
+  },
+  {
+   "id": "cmxpf1247",
+   "name": "知識"
   }
  ],
  "posts": [
@@ -82,7 +86,7 @@
    "video": false,
    "postedAt": "2026-11-27T08:51:54.000Z",
    "savedAt": "2026-12-16T00:51:57.663Z",
-   "category": "inbox",
+   "category": "cmxpf1247",
    "read": false,
    "readAt": null
   },
