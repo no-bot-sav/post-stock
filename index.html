@@ -187,6 +187,12 @@ a{color:inherit}
 .catrow .in{height:42px}
 .catrow .ib{flex:none;width:42px;height:42px;color:var(--sub)}
 .close{position:absolute;right:14px;top:14px}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;box-shadow:0 14px 28px -10px color-mix(in srgb,var(--pink) 70%,#000),0 2px 6px rgba(0,0,0,.12);transition:transform .12s}
+.fab:active{transform:scale(.92)}
+.fab .ic{width:26px;height:26px;stroke-width:2.2}
+.sheet .alert{margin-top:12px;font-size:13px;font-weight:700;color:var(--pink-ink);background:var(--pink-wash);border-radius:12px;padding:10px 14px;line-height:1.6}
+.sheet .alert.ok{color:#1f7a4d;background:color-mix(in srgb,#1f7a4d 10%,transparent)}
+.btn.wide{flex:1}
 
 /* toast & lightbox */
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);padding:11px 12px 11px 20px;border-radius:999px;display:flex;align-items:center;gap:14px;font-size:14px;font-weight:500;box-shadow:0 14px 34px -10px rgba(0,0,0,.4);max-width:calc(100% - 28px);animation:pop .22s cubic-bezier(.2,.8,.2,1)}
@@ -219,6 +225,7 @@ a{color:inherit}
   <section id="list" class="list" aria-live="polite"></section>
 </div>
 
+<button class="fab" id="fab" data-act="add" aria-label="ポストを追加"></button>
 <div id="layer"></div>
 <div id="toast-root"></div>
 
@@ -247,7 +254,8 @@ const ICON = {
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
-  diamond: '<path d="M12 3 21 12 12 21 3 12z"/>'
+  diamond: '<path d="M12 3 21 12 12 21 3 12z"/>',
+  clip: '<rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V4h6v1M9 11h6M9 15h4"/>'
 };
 const svg = k => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 
@@ -390,7 +398,7 @@ function setRead(ids, v, message) {
 }
 function needWrite() {
   if (canWrite()) return false;
-  toast('分類の変更や削除には、設定でトークンの入力が必要です', { label: '設定', fn: () => openSheet({ type: 'settings' }), ms: 6000 });
+  toast('追加・分類・削除には、設定でトークンの入力が必要です', { label: '設定', fn: () => openSheet({ type: 'settings' }), ms: 6000 });
   return true;
 }
 
@@ -489,12 +497,86 @@ function card(p) {
   </article>`;
 }
 
+/* ---------- add by link (mobile-friendly save) ---------- */
+const X_RE = /(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter|fxtwitter|vxtwitter|fixupx)\.com\/(?:#!\/)?([A-Za-z0-9_]+)\/status(?:es)?\/(\d+)/i;
+function parseX(s) { const m = String(s || '').match(X_RE); return m ? { handle: m[1], id: m[2] } : null; }
+const isoOrEmpty = v => { const d = new Date(v); return isNaN(d) ? '' : d.toISOString(); };
+
+async function fetchJson(u) {
+  const r = await fetch(u, { cache: 'no-store' });
+  if (!r.ok) throw new Error(String(r.status));
+  return r.json();
+}
+async function fetchPost({ handle, id }) {
+  try {
+    const t = (await fetchJson(`https://api.fxtwitter.com/${handle}/status/${id}`)).tweet;
+    if (!t || !t.author) throw 0;
+    const m = t.media || {}, vids = m.videos || [];
+    const photos = (m.photos || []).map(p => p.url).filter(Boolean);
+    return {
+      author: t.author.name, handle: t.author.screen_name, avatar: t.author.avatar_url || '', text: t.text || '',
+      images: photos.length ? photos : vids.map(v => v.thumbnail_url).filter(Boolean), video: vids.length > 0,
+      postedAt: t.created_timestamp ? isoOrEmpty(t.created_timestamp * 1000) : isoOrEmpty(t.created_at)
+    };
+  } catch {}
+  try {
+    const t = await fetchJson(`https://api.vxtwitter.com/${handle}/status/${id}`);
+    if (!t || !t.user_screen_name) throw 0;
+    const ex = t.media_extended || [];
+    const photos = ex.filter(x => x.type === 'image').map(x => x.url);
+    const vids = ex.filter(x => x.type !== 'image');
+    return {
+      author: t.user_name, handle: t.user_screen_name, avatar: t.user_profile_image_url || '', text: t.text || '',
+      images: photos.length ? photos : vids.map(v => v.thumbnail_url).filter(Boolean), video: vids.length > 0,
+      postedAt: t.date_epoch ? isoOrEmpty(t.date_epoch * 1000) : ''
+    };
+  } catch {}
+  return null;
+}
+async function addFromUrl(raw) {
+  const ref = parseX(raw);
+  if (!ref) throw new Error('Xのポストのリンクが見つかりません。x.com/…/status/… の形のリンクを貼ってください');
+  if (state.data.posts.some(p => p.id === ref.id)) return { id: ref.id, already: true, partial: false };
+  const info = await fetchPost(ref);
+  const handle = (info && info.handle) || ref.handle;
+  const post = {
+    id: ref.id, url: `https://x.com/${handle}/status/${ref.id}`,
+    author: (info && info.author) || handle, handle, avatar: (info && info.avatar) || '',
+    text: (info && info.text) || '', images: (info && info.images) || [], video: !!(info && info.video),
+    postedAt: (info && info.postedAt) || '', savedAt: new Date().toISOString(),
+    category: 'inbox', read: false, readAt: null
+  };
+  commit(d => { if (!d.posts.some(p => p.id === post.id)) d.posts.unshift(post); }, `Add post ${post.id}`);
+  return { id: post.id, already: false, partial: !info };
+}
+async function submitAdd() {
+  const s = state.sheet;
+  if (!s || s.type !== 'add' || s.phase === 'busy') return;
+  const raw = (s.url || '').trim();
+  if (!raw) return;
+  s.phase = 'busy'; s.msg = ''; renderSheet();
+  try { Object.assign(s, await addFromUrl(raw), { phase: 'done' }); }
+  catch (e) { s.phase = 'error'; s.msg = e.message || '追加できませんでした'; }
+  if (state.sheet === s) renderSheet();
+}
+async function pasteClip() {
+  const s = state.sheet; if (!s) return;
+  try {
+    s.url = (await navigator.clipboard.readText()).trim();
+    if (parseX(s.url)) submitAdd(); else { s.phase = 'error'; s.msg = 'クリップボードにXのポストのリンクがありませんでした'; renderSheet(); }
+  } catch {
+    s.phase = 'error'; s.msg = '貼り付けを許可できませんでした。入力欄を長押しして貼り付けてください'; renderSheet();
+  }
+}
+function openAdd(url) { openSheet({ type: 'add', url: url || '', phase: 'idle', msg: '' }); if (url) submitAdd(); }
+
 /* ---------- sheets ---------- */
 function openSheet(s) {
-  if (s.type === 'organize' && needWrite()) return;
+  if ((s.type === 'organize' || s.type === 'add') && needWrite()) return;
   state.sheet = s; state.confirmDel = null;
   if (s.type === 'settings') state.draft = { owner: cfg.owner, repo: cfg.repo, branch: cfg.branch, token };
   renderSheet();
+  if (s.type === 'add' && !s.url) setTimeout(() => { const i = $('[data-addurl]'); i && i.focus(); }, 60);
 }
 function closeSheet() { state.sheet = null; state.draft = null; $('#layer').innerHTML = ''; }
 function renderSheet() {
@@ -510,6 +592,24 @@ function renderSheet() {
       <div class="opts" role="radiogroup">${state.data.categories.map(c => `<button class="opt" role="radio" aria-checked="${c.id === cur}" data-act="pick-cat" data-id="${esc(p.id)}" data-cat="${esc(c.id)}"><span class="rb"></span>${esc(c.name)}<span class="n">${cnt[c.id] || 0}</span></button>`).join('')}</div>
       <form class="row" data-form="new-cat-for" data-id="${esc(p.id)}"><input class="in" name="n" placeholder="新しいカテゴリを作って入れる" maxlength="20" autocomplete="off"><button class="btn pink" style="flex:none">作成</button></form>
       <button class="danger ${state.confirmDel === p.id ? 'arm' : ''}" data-act="del-post" data-id="${esc(p.id)}">${svg('trash')}${state.confirmDel === p.id ? 'もう一度押すと削除します' : 'このポストを削除'}</button>`;
+  } else if (s.type === 'add' && s.phase === 'done') {
+    const p = state.data.posts.find(x => x.id === s.id);
+    if (!p) { closeSheet(); return; }
+    const cur = catOf(p), cnt = {};
+    state.data.posts.forEach(x => { const c = catOf(x); cnt[c] = (cnt[c] || 0) + 1; });
+    body = `<h2>${s.already ? '保存済みです' : '保存しました'}</h2><p class="quote">${esc(p.text || p.url)}</p>
+      ${s.partial ? '<div class="alert">本文を取得できなかったため、リンクだけ保存しました。ビューアの「Xで開く」から元のポストを見られます。</div>' : ''}
+      <h3>分類</h3>
+      <div class="opts" role="radiogroup">${state.data.categories.map(c => `<button class="opt" role="radio" aria-checked="${c.id === cur}" data-act="add-cat" data-cat="${esc(c.id)}"><span class="rb"></span>${esc(c.name)}<span class="n">${cnt[c.id] || 0}</span></button>`).join('')}</div>
+      <form class="row" data-form="new-cat-for" data-id="${esc(p.id)}"><input class="in" name="n" placeholder="新しいカテゴリを作って入れる" maxlength="20" autocomplete="off"><button class="btn pink" style="flex:none">作成</button></form>
+      <div class="row" style="margin-top:20px"><button class="btn ghost wide" data-act="add-more">続けて追加</button><button class="btn wide" data-act="close-sheet">閉じる</button></div>`;
+  } else if (s.type === 'add') {
+    const busy = s.phase === 'busy';
+    body = `<h2>ポストを追加</h2>
+      <p class="note">Xのポストのリンクを貼り付けると、本文や画像ごと保存します。Xアプリの共有メニューからも追加できます。</p>
+      <form class="row" data-form="add-url" style="margin-top:14px"><input class="in" name="u" data-addurl value="${esc(s.url)}" placeholder="https://x.com/…/status/…" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" ${busy ? 'disabled' : ''}><button class="btn pink" style="flex:none" ${busy ? 'disabled' : ''}>${busy ? '保存中…' : '保存'}</button></form>
+      <div class="row"><button class="btn ghost wide" data-act="paste" ${busy ? 'disabled' : ''}>${svg('clip')}&nbsp;クリップボードから貼り付けて保存</button></div>
+      ${s.msg ? `<div class="alert">${esc(s.msg)}</div>` : ''}`;
   } else if (s.type === 'settings') {
     const d = state.draft;
     body = `<h2>設定</h2>
@@ -563,6 +663,11 @@ document.addEventListener('click', e => {
     case 'toggle-read': { const p = state.data.posts.find(x => x.id === id); if (!p) break; const next = !isRead(p); setRead([id], next, next && state.seg === 'unread' ? '既読にしました' : null); break; }
     case 'mark-all': { const ids = visible().filter(p => !isRead(p)).map(p => p.id); if (ids.length) setRead(ids, true, `${ids.length}件を既読にしました`); break; }
     case 'sheet': openSheet({ type: 'organize', id }); break;
+    case 'add': openAdd(''); break;
+    case 'paste': pasteClip(); break;
+    case 'add-more': state.sheet = { type: 'add', url: '', phase: 'idle', msg: '' }; renderSheet(); setTimeout(() => { const i = $('[data-addurl]'); i && i.focus(); }, 60); break;
+    case 'close-sheet': closeSheet(); break;
+    case 'add-cat': { const s = state.sheet; if (s && s.id) { commit(M.cat(s.id, t.dataset.cat), `Move post ${s.id} to ${t.dataset.cat}`); renderSheet(); } break; }
     case 'pick-cat': { const c = t.dataset.cat; commit(M.cat(id, c), `Move post ${id} to ${c}`); closeSheet(); toast(`「${catName(c)}」に分類しました`); break; }
     case 'del-post':
       if (state.confirmDel !== id) { state.confirmDel = id; renderSheet(); }
@@ -575,6 +680,7 @@ document.addEventListener('click', e => {
 document.addEventListener('submit', e => {
   const f = e.target.closest('[data-form]'); if (!f) return;
   e.preventDefault();
+  if (f.dataset.form === 'add-url') { if (state.sheet) state.sheet.url = f.u.value; submitAdd(); return; }
   const name = f.n.value.trim(); if (!name) return;
   const cid = 'c' + Date.now().toString(36);
   if (f.dataset.form === 'new-cat-for') {
@@ -588,6 +694,7 @@ document.addEventListener('submit', e => {
 document.addEventListener('input', e => {
   const k = e.target.dataset && e.target.dataset.draft;
   if (k && state.draft) state.draft[k] = e.target.value;
+  if (e.target.dataset && e.target.dataset.addurl !== undefined && state.sheet) state.sheet.url = e.target.value;
 });
 document.addEventListener('change', e => {
   const t = e.target;
@@ -613,14 +720,31 @@ async function saveSettings() {
   closeSheet();
   await load();
   if (!state.error) toast(canWrite() ? '接続しました' : '保存しました');
+  const pend = LS.get('ps_pending', '');
+  if (pend && canWrite() && !state.error) { LS.del('ps_pending'); openAdd(pend); }
 }
 
 /* ---------- init ---------- */
 $('#ic-search').innerHTML = svg('search');
 $('#btn-refresh').innerHTML = svg('refresh');
 $('#btn-settings').innerHTML = svg('sliders');
+$('#fab').innerHTML = svg('plus');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+// 共有メニュー・ショートカットから渡されたリンク (?url= / ?text= / ?add=)
+let shared = '';
+try {
+  const sp = new URLSearchParams(location.search);
+  shared = ['url', 'text', 'add', 'title'].map(k => sp.get(k)).filter(Boolean).join(' ');
+  if (shared) history.replaceState(null, '', location.pathname);
+} catch {}
 render();
-load();
+load().then(() => {
+  if (!shared) return;
+  if (!parseX(shared)) { toast('共有されたものにXのポストのリンクが見つかりませんでした', { ms: 6000 }); return; }
+  if (!canWrite()) { LS.set('ps_pending', shared); needWrite(); return; }
+  if (!state.error) openAdd(shared);
+});
 })();
 </script>
 </body>

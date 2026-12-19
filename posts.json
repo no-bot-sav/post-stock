@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "categories": [
+  { "id": "inbox", "name": "未分類" },
+  { "id": "later", "name": "あとで読む" },
+  { "id": "ref", "name": "参考" },
+  { "id": "idea", "name": "ネタ" },
+  { "id": "keep", "name": "保存版" }
+ ],
+ "posts": []
+}
