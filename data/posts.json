@@ -84,6 +84,23 @@
  ],
  "posts": [
   {
+   "id": "2134575796895531408",
+   "url": "https://x.com/baguchan2_/status/2134575796895531408",
+   "author": "ばーぐ",
+   "handle": "baguchan2_",
+   "avatar": "https://pbs.twimg.com/profile_images/1789302082840977408/SYIlkIRw_normal.jpg",
+   "text": "和傘のバグを発見しました。\n\n和傘のパージに対して横からボムを当てると無傷のまま通っていきます。\n\n相手視点だとそもそも傘にボムが当たっておらず、塗りが発生しないボムができます。\n相手はそのボムの確殺範囲にいると死にます。\n#スプラトゥーン3\n#スプラバグ",
+   "images": [
+    "https://pbs.twimg.com/amplify_video_thumb/2134575661729849344/img/VhE5SymebnqSahhK.jpg"
+   ],
+   "video": true,
+   "postedAt": "2026-12-20T09:05:03.000Z",
+   "savedAt": "2026-12-20T22:52:11.229Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2134546298435158241",
    "url": "https://x.com/kono_imk/status/2134546298435158241",
    "author": "小野",
