@@ -76,6 +76,10 @@
   {
    "id": "cmxw0qn6o",
    "name": "ADHD・セルフケア"
+  },
+  {
+   "id": "cmxw4glyv",
+   "name": "記録"
   }
  ],
  "posts": [
@@ -90,7 +94,7 @@
    "video": false,
    "postedAt": "2026-12-20T05:25:54.000Z",
    "savedAt": "2026-12-20T17:30:30.562Z",
-   "category": "inbox",
+   "category": "cmxw4glyv",
    "read": false,
    "readAt": null
   },
