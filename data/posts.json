@@ -84,6 +84,23 @@
  ],
  "posts": [
   {
+   "id": "2134492324722085939",
+   "url": "https://x.com/kawai_design/status/2134492324722085939",
+   "author": "KAWAI",
+   "handle": "kawai_design",
+   "avatar": "https://pbs.twimg.com/profile_images/1817366332549238784/hwaybon__normal.jpg",
+   "text": "【 プロがAIに伝えているデザインの指示 】\n\nAIに「文字を中央に揃えて」と\n頼んだのに、なぜか少し左に見える。\n\n私が確認するのは、最後の一文字。\n\nたとえば、見出しの最後に「？」があると、記号の右に残る空きまで含めて中央に揃うことがあります。そこで、AIには「実際に見えている文字の左右端を基準に、一行ずつ中央を合わせて」と伝えます。こんな風に私がAIに伝えているデザインの指示を、14テーマ・168項目の表にまとめました。",
+   "images": [
+    "https://pbs.twimg.com/media/HZ52qhsbAAAuWZF?format=jpg&name=large"
+   ],
+   "video": false,
+   "postedAt": "2026-12-20T03:33:21.000Z",
+   "savedAt": "2026-12-21T01:25:38.155Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2134696351393087940",
    "url": "https://x.com/a25_pix/status/2134696351393087940",
    "author": "にごう:🎄🍜🔪💧/立ち絵をかけ",
