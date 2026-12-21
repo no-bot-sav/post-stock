@@ -193,6 +193,11 @@ a{color:inherit}
 .sheet .alert{margin-top:12px;font-size:13px;font-weight:700;color:var(--pink-ink);background:var(--pink-wash);border-radius:12px;padding:10px 14px;line-height:1.6}
 .sheet .alert.ok{color:#1f7a4d;background:color-mix(in srgb,#1f7a4d 10%,transparent)}
 .btn.wide{flex:1}
+.av.web{border-radius:12px;background:var(--seg)}
+.av.web img{object-fit:contain;padding:9px}
+.ttl{margin-top:12px;font-weight:700;font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+.ttl + .txt{margin-top:6px;font-size:14px;color:var(--sub)}
+.card.read .ttl{color:var(--sub)}
 
 /* toast & lightbox */
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);padding:11px 12px 11px 20px;border-radius:999px;display:flex;align-items:center;gap:14px;font-size:14px;font-weight:500;box-shadow:0 14px 34px -10px rgba(0,0,0,.4);max-width:calc(100% - 28px);animation:pop .22s cubic-bezier(.2,.8,.2,1)}
@@ -410,7 +415,7 @@ function visible() {
     if (state.seg === 'unread' && r) return false;
     if (state.seg === 'read' && !r) return false;
     if (state.cat !== 'all' && catOf(p) !== state.cat) return false;
-    if (q && !`${p.text} ${p.author} ${p.handle} ${catName(catOf(p))}`.toLowerCase().includes(q)) return false;
+    if (q && !`${p.title || ''} ${p.text} ${p.author} ${p.handle} ${catName(catOf(p))}`.toLowerCase().includes(q)) return false;
     return true;
   }).sort((a, b) => String(b.savedAt).localeCompare(String(a.savedAt)));
 }
@@ -465,7 +470,7 @@ function renderList() {
   if (!list.length) {
     const none = !state.data.posts.length;
     const t = none ? 'まだ保存したポストがありません' : state.q ? '見つかりませんでした' : state.seg === 'unread' ? '未読はありません' : 'ここには何もありません';
-    const d = none ? 'Xのポストに追加された保存ボタンを押すと、ここに並びます。' : state.q ? '別のキーワードで探してみてください。' : state.seg === 'unread' ? '読み終えたポストは「すべて」や「既読」から見返せます。' : '条件を変えると他のポストが見つかります。';
+    const d = none ? 'Xのポストの保存ボタンや、右下の＋から追加すると、ここに並びます。' : state.q ? '別のキーワードで探してみてください。' : state.seg === 'unread' ? '読み終えたポストは「すべて」や「既読」から見返せます。' : '条件を変えると他のポストが見つかります。';
     el.innerHTML = `<div class="state">${svg('diamond')}<h2>${t}</h2><p>${d}</p>${!none && (state.seg !== 'all' || state.cat !== 'all') ? `<div class="btns"><button class="btn ghost" data-act="show-all">すべて表示する</button></div>` : ''}</div>`;
     return;
   }
@@ -480,18 +485,20 @@ function card(p) {
   const open = state.expanded.has(p.id);
   const imgs = (p.images || []).slice(0, 4);
   const letter = esc((p.author || p.handle || '?').trim().slice(0, 1));
+  const web = p.type === 'web';
   return `<article class="card ${read ? 'read' : ''}" data-id="${esc(p.id)}">
     <div class="ch">
-      <span class="av"><b>${letter}</b>${p.avatar ? `<img src="${esc(p.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span>
-      <div class="who"><div class="nm">${read ? '' : '<i class="dot" title="未読"></i>'}<span>${esc(p.author || p.handle)}</span></div><div class="hd">@${esc(p.handle)}</div></div>
-      <time class="dt">${fmtDate(p.postedAt)}</time>
+      <span class="av ${web ? 'web' : ''}"><b>${letter}</b>${p.avatar ? `<img src="${esc(p.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span>
+      <div class="who"><div class="nm">${read ? '' : '<i class="dot" title="未読"></i>'}<span>${esc(p.author || p.handle)}</span></div><div class="hd">${web ? '' : '@'}${esc(p.handle)}</div></div>
+      <time class="dt">${fmtDate(p.postedAt || (web ? p.savedAt : ''))}</time>
     </div>
+    ${web && p.title ? `<div class="ttl">${esc(p.title)}</div>` : ''}
     ${text ? `<div class="txt ${long && !open ? 'clamp' : ''}">${linkify(text)}</div>${long ? `<button class="more" data-act="more" data-id="${esc(p.id)}">${open ? '閉じる' : '続きを読む'}</button>` : ''}` : ''}
     ${imgs.length ? `<div class="media n${imgs.length}">${imgs.map((u, i) => `<button data-act="img" data-u="${esc(u)}" aria-label="画像を拡大"><img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('')}${p.video ? '<span class="vid">動画あり</span>' : ''}</div>` : ''}
     <div class="cf">
       <button class="tag ${cid === 'inbox' ? 'none' : ''}" data-act="sheet" data-id="${esc(p.id)}" aria-label="分類を変更"><span>${cid === 'inbox' ? '未分類' : '#' + esc(catName(cid))}</span></button>
       <span class="sp"></span>
-      <a class="open" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" data-act="open" data-id="${esc(p.id)}">${svg('ext')}Xで開く</a>
+      <a class="open" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" data-act="open" data-id="${esc(p.id)}">${svg('ext')}${web ? '開く' : 'Xで開く'}</a>
       <button class="rd" data-act="toggle-read" data-id="${esc(p.id)}" aria-pressed="${read}" aria-label="${read ? '未読に戻す' : '既読にする'}">${svg('check')}</button>
     </div>
   </article>`;
@@ -533,9 +540,77 @@ async function fetchPost({ handle, id }) {
   } catch {}
   return null;
 }
+const URL_RE = /https?:\/\/[^\s<>"'）」』]+/i;
+function firstUrl(s) { const m = String(s || '').match(URL_RE); return m ? m[0].replace(/[.,、。)]+$/, '') : ''; }
+
+// PC用スクリプトと同じ規則でURLを正規化してIDを作る(同じページなら同じIDになる)
+function normUrl(raw) {
+  const u = new URL(raw);
+  if (!/^https?:$/.test(u.protocol)) throw new Error('http(s)のリンクだけ保存できます');
+  u.hash = '';
+  [...u.searchParams.keys()]
+    .filter(k => /^(utm_|mc_|at_)/i.test(k) || ['fbclid', 'gclid', 'igshid', 'yclid', 'msclkid', 'ref_src', 'ref_url', '_hsenc', '_hsmi'].includes(k))
+    .forEach(k => u.searchParams.delete(k));
+  let s = u.toString();
+  if (u.pathname.length > 1 && !u.search && s.endsWith('/')) s = s.slice(0, -1);
+  return s;
+}
+function hash53(str, seed = 0) {
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+}
+
+async function fetchMeta(url) {
+  try {
+    const d = (await fetchJson(`https://api.microlink.io/?url=${encodeURIComponent(url)}`)).data;
+    if (d && (d.title || d.description)) return {
+      title: d.title || '', description: d.description || '', image: (d.image && d.image.url) || '',
+      logo: (d.logo && d.logo.url) || '', site: d.publisher || '', date: d.date || ''
+    };
+  } catch {}
+  try {
+    const j = await fetchJson(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
+    const doc = new DOMParser().parseFromString(j.contents || '', 'text/html');
+    const mt = n => { const e = doc.querySelector(`meta[property="${n}"],meta[name="${n}"]`); return e ? (e.getAttribute('content') || '').trim() : ''; };
+    const abs = u => { try { return u ? new URL(u, url).href : ''; } catch { return ''; } };
+    const title = mt('og:title') || (doc.title || '').trim();
+    if (!title && !mt('og:description')) return null;
+    const ic = doc.querySelector('link[rel~="icon"]');
+    return {
+      title, description: mt('og:description') || mt('description'), image: abs(mt('og:image')),
+      logo: abs(ic && ic.getAttribute('href')), site: mt('og:site_name'), date: mt('article:published_time')
+    };
+  } catch {}
+  return null;
+}
+async function addWeb(raw) {
+  const link = firstUrl(raw);
+  if (!link) throw new Error('リンクが見つかりません。XのポストやWebページのリンクを貼ってください');
+  let url; try { url = normUrl(link); } catch (e) { throw new Error(e.message === 'http(s)のリンクだけ保存できます' ? e.message : 'リンクの形式が正しくありません'); }
+  const id = 'w' + hash53(url).toString(36);
+  if (state.data.posts.some(p => p.id === id)) return { id, already: true, partial: false };
+  const m = await fetchMeta(url);
+  const host = new URL(url).hostname.replace(/^www\./, '');
+  const post = {
+    id, type: 'web', url, title: ((m && m.title) || host).slice(0, 200),
+    author: (m && m.site) || host, handle: host, avatar: (m && m.logo) || `https://${host}/favicon.ico`,
+    text: ((m && m.description) || '').slice(0, 300), images: m && m.image ? [m.image] : [], video: false,
+    postedAt: m && m.date ? isoOrEmpty(m.date) : '', savedAt: new Date().toISOString(),
+    category: 'inbox', read: false, readAt: null
+  };
+  commit(d => { if (!d.posts.some(p => p.id === post.id)) d.posts.unshift(post); }, `Add page ${post.id}`);
+  return { id, already: false, partial: !m };
+}
+
 async function addFromUrl(raw) {
   const ref = parseX(raw);
-  if (!ref) throw new Error('Xのポストのリンクが見つかりません。x.com/…/status/… の形のリンクを貼ってください');
+  if (!ref) return addWeb(raw);
+  return addX(ref);
+}
+async function addX(ref) {
   if (state.data.posts.some(p => p.id === ref.id)) return { id: ref.id, already: true, partial: false };
   const info = await fetchPost(ref);
   const handle = (info && info.handle) || ref.handle;
@@ -563,7 +638,7 @@ async function pasteClip() {
   const s = state.sheet; if (!s) return;
   try {
     s.url = (await navigator.clipboard.readText()).trim();
-    if (parseX(s.url)) submitAdd(); else { s.phase = 'error'; s.msg = 'クリップボードにXのポストのリンクがありませんでした'; renderSheet(); }
+    if (firstUrl(s.url)) submitAdd(); else { s.phase = 'error'; s.msg = 'クリップボードにリンクがありませんでした'; renderSheet(); }
   } catch {
     s.phase = 'error'; s.msg = '貼り付けを許可できませんでした。入力欄を長押しして貼り付けてください'; renderSheet();
   }
@@ -588,7 +663,7 @@ function renderSheet() {
     if (!p) { closeSheet(); return; }
     const cur = catOf(p), cnt = {};
     state.data.posts.forEach(x => { const c = catOf(x); cnt[c] = (cnt[c] || 0) + 1; });
-    body = `<h2>分類を選ぶ</h2><p class="quote">${esc(p.text || '(本文なし)')}</p>
+    body = `<h2>分類を選ぶ</h2><p class="quote">${esc(p.title || p.text || '(本文なし)')}</p>
       <div class="opts" role="radiogroup">${state.data.categories.map(c => `<button class="opt" role="radio" aria-checked="${c.id === cur}" data-act="pick-cat" data-id="${esc(p.id)}" data-cat="${esc(c.id)}"><span class="rb"></span>${esc(c.name)}<span class="n">${cnt[c.id] || 0}</span></button>`).join('')}</div>
       <form class="row" data-form="new-cat-for" data-id="${esc(p.id)}"><input class="in" name="n" placeholder="新しいカテゴリを作って入れる" maxlength="20" autocomplete="off"><button class="btn pink" style="flex:none">作成</button></form>
       <button class="danger ${state.confirmDel === p.id ? 'arm' : ''}" data-act="del-post" data-id="${esc(p.id)}">${svg('trash')}${state.confirmDel === p.id ? 'もう一度押すと削除します' : 'このポストを削除'}</button>`;
@@ -597,8 +672,8 @@ function renderSheet() {
     if (!p) { closeSheet(); return; }
     const cur = catOf(p), cnt = {};
     state.data.posts.forEach(x => { const c = catOf(x); cnt[c] = (cnt[c] || 0) + 1; });
-    body = `<h2>${s.already ? '保存済みです' : '保存しました'}</h2><p class="quote">${esc(p.text || p.url)}</p>
-      ${s.partial ? '<div class="alert">本文を取得できなかったため、リンクだけ保存しました。ビューアの「Xで開く」から元のポストを見られます。</div>' : ''}
+    body = `<h2>${s.already ? '保存済みです' : '保存しました'}</h2><p class="quote">${esc(p.title || p.text || p.url)}</p>
+      ${s.partial ? '<div class="alert">内容を取得できなかったため、リンクだけ保存しました。「開く」から元のページを見られます。</div>' : ''}
       <h3>分類</h3>
       <div class="opts" role="radiogroup">${state.data.categories.map(c => `<button class="opt" role="radio" aria-checked="${c.id === cur}" data-act="add-cat" data-cat="${esc(c.id)}"><span class="rb"></span>${esc(c.name)}<span class="n">${cnt[c.id] || 0}</span></button>`).join('')}</div>
       <form class="row" data-form="new-cat-for" data-id="${esc(p.id)}"><input class="in" name="n" placeholder="新しいカテゴリを作って入れる" maxlength="20" autocomplete="off"><button class="btn pink" style="flex:none">作成</button></form>
@@ -606,8 +681,8 @@ function renderSheet() {
   } else if (s.type === 'add') {
     const busy = s.phase === 'busy';
     body = `<h2>ポストを追加</h2>
-      <p class="note">Xのポストのリンクを貼り付けると、本文や画像ごと保存します。Xアプリの共有メニューからも追加できます。</p>
-      <form class="row" data-form="add-url" style="margin-top:14px"><input class="in" name="u" data-addurl value="${esc(s.url)}" placeholder="https://x.com/…/status/…" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" ${busy ? 'disabled' : ''}><button class="btn pink" style="flex:none" ${busy ? 'disabled' : ''}>${busy ? '保存中…' : '保存'}</button></form>
+      <p class="note">XのポストやWebページ(noteなど)のリンクを貼り付けると、本文・タイトル・画像ごと保存します。アプリの共有メニューからも追加できます。</p>
+      <form class="row" data-form="add-url" style="margin-top:14px"><input class="in" name="u" data-addurl value="${esc(s.url)}" placeholder="https://…" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" ${busy ? 'disabled' : ''}><button class="btn pink" style="flex:none" ${busy ? 'disabled' : ''}>${busy ? '保存中…' : '保存'}</button></form>
       <div class="row"><button class="btn ghost wide" data-act="paste" ${busy ? 'disabled' : ''}>${svg('clip')}&nbsp;クリップボードから貼り付けて保存</button></div>
       ${s.msg ? `<div class="alert">${esc(s.msg)}</div>` : ''}`;
   } else if (s.type === 'settings') {
@@ -741,7 +816,7 @@ try {
 render();
 load().then(() => {
   if (!shared) return;
-  if (!parseX(shared)) { toast('共有されたものにXのポストのリンクが見つかりませんでした', { ms: 6000 }); return; }
+  if (!firstUrl(shared)) { toast('共有されたものにリンクが見つかりませんでした', { ms: 6000 }); return; }
   if (!canWrite()) { LS.set('ps_pending', shared); needWrite(); return; }
   if (!state.error) openAdd(shared);
 });
