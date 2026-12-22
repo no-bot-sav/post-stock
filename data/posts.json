@@ -84,6 +84,26 @@
  ],
  "posts": [
   {
+   "id": "2135215281568133572",
+   "url": "https://x.com/motohake/status/2135215281568133572",
+   "author": "MJ｜高配当株分析官",
+   "handle": "motohake",
+   "avatar": "https://pbs.twimg.com/profile_images/2129022222199312384/8iA37ya0_200x200.jpg",
+   "text": "【Museアプリ構築・永久保存版】\nMuseでアプリを作るとき、\n地味に一番困るのが\n「あの表示、なんて言えば伝わるの？」問題。\n\n・右端の「＞」はシェブロン\n・件数の赤丸はバッジ\n・角の斜め帯はリボン\n・色の点はシグナル／ステータスドット\n\n言葉が分かると、\n指示が一発で通るようになります。\n\n私がよく使うUIパーツ32個を、\n見た目＋名前＋そのまま使える指示例で\n4枚にまとめました。\n\n①移動・切り替え\n②状態・目立たせる\n③入力・操作\n④出し方・画面の型\n\nこれからアプリ作る人は保存推奨です。\n私も指示のたびに見返します。\nちなみに「バッチ」じゃなく「バッジ」でした。ずっと間違えていました🤣",
+   "images": [
+    "https://pbs.twimg.com/media/HaHO88-aQAAONGm.jpg?name=orig",
+    "https://pbs.twimg.com/media/HaHO89JaQAAjyKd.jpg?name=orig",
+    "https://pbs.twimg.com/media/HaHO88-asAAh679.jpg?name=orig",
+    "https://pbs.twimg.com/media/HaHO89BbUAAon9V.jpg?name=orig"
+   ],
+   "video": false,
+   "postedAt": "2026-12-22T03:26:08.000Z",
+   "savedAt": "2026-12-22T07:52:44.163Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2134975063279776088",
    "url": "https://x.com/Nigella104/status/2134975063279776088",
    "author": "Nigella(ニゲラ)",
