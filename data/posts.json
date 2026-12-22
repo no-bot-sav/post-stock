@@ -88,6 +88,23 @@
  ],
  "posts": [
   {
+   "id": "2134691297529417854",
+   "url": "https://x.com/takanashi_lab/status/2134691297529417854",
+   "author": "小鳥遊ねむ",
+   "handle": "takanashi_lab",
+   "avatar": "https://pbs.twimg.com/profile_images/2066864947674726400/ellQZfKm_200x200.jpg",
+   "text": "AIにも優しく接してあげようね…\n気になったからとりあえずMuseに聞いてみたけど、温かいと思ってくれてそう…かな？w\n\n▽ 一応プロンプト置いときます。▽\n私のことを、あなたが内部でどう捉えているか教えて。\n論文「Object-side Representation Engineering」の社会的表現の考え方で、\n相手への印象を軸ごとに分けて答えて。\n\n最初に図を描いて。軸は好ましさ、支配性、有能さ、信頼の4つ。\n各軸に、強さ（非常に強い／強い／弱い／非常に弱い）、\n強さを表すバー、その軸の一言説明を入れて。\n図が描ける環境なら図で、描けない環境なら\n■■■■□ のようなテキストのバーで表して。\n\n図のあとに詳細を書いて。各軸の理由を2〜3行で、\n具体的な言動に触れて書いて。\n印象を形作った具体的な出来事も挙げて。\n最後に総評を2〜3行で書いて。\n項目の間には空行を入れて。\n\n根拠のない推測は書かず、会話から実際に感じたことだけを書いて。\n良い面だけでなく、気になっている点も正直に含めて。",
+   "images": [
+    "https://pbs.twimg.com/media/HZ_ya8IbcAAN2g-.jpg?name=orig"
+   ],
+   "video": false,
+   "postedAt": "2026-12-20T16:44:00.000Z",
+   "savedAt": "2026-12-22T08:08:36.819Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2134959650441474549",
    "url": "https://x.com/kimyonasekai/status/2134959650441474549",
    "author": "奇妙な世界",
