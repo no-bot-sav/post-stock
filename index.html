@@ -75,6 +75,12 @@ a{color:inherit}
 
 .cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(16px,env(safe-area-inset-left)));padding:2px max(16px,env(safe-area-inset-left))}
 .cats::-webkit-scrollbar{display:none}
+.cats{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+@media (hover:hover) and (pointer:fine){
+  .cats{scrollbar-width:thin;scrollbar-color:var(--mute) transparent;padding-bottom:10px;cursor:grab;user-select:none;-webkit-user-select:none}
+  .cats.drag{cursor:grabbing}
+  .cats.drag .chip{pointer-events:none}
+}
 .chip{flex:none;height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink);transition:background .15s}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
 .chip .n{display:none;margin-left:auto;font-size:13px;color:var(--mute);font-weight:500}
@@ -82,7 +88,7 @@ a{color:inherit}
 @media (min-width:860px){
   .shell{grid-template-columns:212px minmax(0,1fr);column-gap:32px;align-items:start;grid-template-areas:"cats tools" "cats list"}
   .tools{grid-area:tools}
-  .cats{grid-area:cats;position:sticky;top:76px;flex-direction:column;overflow:visible;margin:0;padding:0;gap:2px}
+  .cats,.cats.drag{grid-area:cats;position:sticky;top:76px;flex-direction:column;overflow-x:hidden;overflow-y:auto;max-height:calc(100dvh - 92px);margin:0;padding:0 4px 0 0;gap:2px;cursor:auto;scrollbar-width:thin}
   .list{grid-area:list}
   .chip{height:42px;width:100%;border:0;background:transparent;border-radius:14px;padding:0 14px;justify-content:flex-start}
   .chip:hover{background:var(--line)}
@@ -453,8 +459,10 @@ function renderCats() {
   const unAll = posts.filter(p => !isRead(p)).length;
   const chip = (id, name, t, u) =>
     `<button class="chip" data-act="cat" data-v="${esc(id)}" aria-pressed="${state.cat === id}">${esc(name)}${u ? `<span class="badge">${u}</span>` : ''}<span class="n">${t || 0}</span></button>`;
-  $('#cats').innerHTML = chip('all', 'すべて', posts.length, unAll) +
+  const nav = $('#cats'), sl = nav.scrollLeft, st = nav.scrollTop;
+  nav.innerHTML = chip('all', 'すべて', posts.length, unAll) +
     state.data.categories.map(c => chip(c.id, c.name, tot[c.id], un[c.id])).join('');
+  nav.scrollLeft = sl; nav.scrollTop = st;   // 再描画しても、スクロール位置を保つ
 }
 function renderList() {
   const el = $('#list');
@@ -804,6 +812,33 @@ $('#ic-search').innerHTML = svg('search');
 $('#btn-refresh').innerHTML = svg('refresh');
 $('#btn-settings').innerHTML = svg('sliders');
 $('#fab').innerHTML = svg('plus');
+
+// カテゴリ行: マウスのホイールとドラッグで横スクロール(PC向け)
+(() => {
+  const nav = $('#cats');
+  const horizontal = () => nav.scrollWidth > nav.clientWidth + 1 && getComputedStyle(nav).flexDirection === 'row';
+  nav.addEventListener('wheel', e => {
+    if (!horizontal() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const atStart = nav.scrollLeft <= 0, atEnd = nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 1;
+    if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) return;   // 端まで来たらページを縦にスクロール
+    nav.scrollLeft += e.deltaY;
+    e.preventDefault();
+  }, { passive: false });
+  let sx = 0, sl = 0, down = false, moved = false;
+  nav.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !horizontal()) return;
+    down = true; moved = false; sx = e.clientX; sl = nav.scrollLeft;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - sx;
+    if (!moved && Math.abs(dx) > 5) { moved = true; nav.classList.add('drag'); }
+    if (moved) nav.scrollLeft = sl - dx;
+  });
+  const end = () => { if (!down) return; down = false; setTimeout(() => nav.classList.remove('drag'), 0); };
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+})();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 // 共有メニュー・ショートカットから渡されたリンク (?url= / ?text= / ?add=)
