@@ -88,6 +88,26 @@
  ],
  "posts": [
   {
+   "id": "2135510710100566218",
+   "url": "https://x.com/loglogrog/status/2135510710100566218",
+   "author": "マグマグ",
+   "handle": "loglogrog",
+   "avatar": "https://pbs.twimg.com/profile_images/2067282783794528256/3fHGDmSy_normal.jpg",
+   "text": "ADHDでワーキングメモリが少なくても、複数案件を破綻させずに回すために作ったAI秘書の設計図。\n\n操作は「おはよう」「反映」「終わった」の合言葉1語だけ。\n\n・AGENTS.mdに「挨拶で返さず手順を実行」と定義\n・予定・シート・SQLiteは裏側で自動集約\n・人間には「今やる次の1件」だけ返す",
+   "images": [
+    "https://pbs.twimg.com/media/HaKIoRXbwAA5Yc0?format=jpg&name=large",
+    "https://pbs.twimg.com/media/HaKIoo6awAA9_ZQ?format=jpg&name=large",
+    "https://pbs.twimg.com/media/HaKIpE1a8AAOlmI?format=jpg&name=large",
+    "https://pbs.twimg.com/media/HaKIpYfboAAXnaN?format=jpg&name=large"
+   ],
+   "video": false,
+   "postedAt": "2026-12-22T23:00:03.000Z",
+   "savedAt": "2026-12-23T07:17:55.127Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2135345105112363162",
    "url": "https://x.com/Luckhaybt/status/2135345105112363162",
    "author": "Luck怠け",
