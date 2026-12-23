@@ -88,6 +88,21 @@
  ],
  "posts": [
   {
+   "id": "2135345105112363162",
+   "url": "https://x.com/Luckhaybt/status/2135345105112363162",
+   "author": "Luck怠け",
+   "handle": "Luckhaybt",
+   "avatar": "https://pbs.twimg.com/profile_images/2134317257929158656/77AGluw6_200x200.jpg",
+   "text": "Museに本を1冊丸ごと読ませて、気になったところだけ質問する。\n\nこれ、読書の仕方が変わるかもしれない…📚🤯\n\nスキャンしたPDFの文字化けも、数百ページある資料の読み飛ばしも、英語の専門書も。\n\nMuseの「読む力」を引き上げてくれるツールを5つまとめた👇\n\n1️⃣ PDFの読み取り精度を上げる｜MinerU\n\n表や数式がぎっしり詰まった論文も、スキャンした本も、AIが読みやすいMarkdownに変換してくれる。\n\nPDF、Word、Excel、PowerPoint、EPUBにも対応。\n\nページ単位で読み進められるから、分厚い専門書を読ませたいときにも便利。\n\nGitHubで8.5万スター超えの化け物。\n\n🔗 https://github.com/opendatalab/MinerU\n\n2️⃣ 数百ページの資料から答えを探す｜PageIndex\n\nこれ、仕組みがめちゃくちゃ面白い。\n\n人間が本を読むときみたいに、まず目次を見て、どの章に答えがありそうか考えてから読みに行く。\n\nベクトルDBも文章の細切れも不要。\n\n「その情報、何ページに書いてあった？」まで追いやすいのがありがたい。\n\nGitHubで4.1万スター超え。\n\n🔗 https://github.com/VectifyAI/PageIndex\n\n3️⃣ 積ん読になってる論文を活用する｜Zotero MCP\n\nとりあえず保存して、そのまま忘れてる論文、山ほどある人に朗報ｗ\n\nZoteroに保存した論文をAIに直接検索・読解してもらえる。\n\n「あの論文、タイトル忘れたけど内容はこんな感じ」\n\nみたいな曖昧な探し方もできるし、重要な箇所にハイライトまで引いてくれる。\n\n※Zoteroが必要\n\n🔗 https://github.com/54yyyu/zotero-mcp\n\n4️⃣ 最新のAI論文を追いかける｜arXiv MCP Server\n\n新しいAIモデルが出るたびに、英語の論文を最初から全部読むのはさすがにしんどい。\n\nこれなら著者が提出したLaTeXの原稿から、気になる章だけをピンポイントで読める。\n\n引用元をたどったり、特定の研究テーマの新着論文をチェックしたり、BibTeXを書き出したりもできる。\n\n🔗 https://github.com/blazickjp/arxiv-mcp-server\n\n5️⃣ 日本語版が出るまで待てない人へ｜translate-book\n\n個人的に一番気になるのがこれ。\n\n洋書を1冊丸ごと日本語に翻訳できるAgent Skill。\n\nデフォルトで8つのサブエージェントが並行して翻訳を進めてくれる。\n\nしかも原文と日本語訳を並べた対訳版まで作れるから、英語の勉強にも使えるのが嬉しい🥹\n\nPDF、DOCX、EPUB、Markdownに対応。\nHTML、DOCX、EPUB、PDFで書き出し可能。\n\n※macOS／Linux対応、WindowsはWSL経由。CalibreとPandocが必要。\n\n🔗 https://github.com/deusyu/translate-book\n\nあとはこのポストを丸ごとMuseに投げて、\n\n「この5つのツールが今の環境で使えるか確認して、対応しているものをインストールして初期設定まで済ませて」\n\nと頼んでみてください。\n\n積ん読が増えるスピードに、ようやく読むスピードが追いつくかもしれないｗｗｗ",
+   "images": [],
+   "video": false,
+   "postedAt": "2026-12-22T12:02:00.000Z",
+   "savedAt": "2026-12-23T04:43:42.058Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2135571938483515680",
    "url": "https://x.com/NoZOmi_0611/status/2135571938483515680",
    "author": "まじでのんにゃん",
