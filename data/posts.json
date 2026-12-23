@@ -88,6 +88,21 @@
  ],
  "posts": [
   {
+   "id": "2135530817887875329",
+   "url": "https://x.com/key1jp/status/2135530817887875329",
+   "author": "key1",
+   "handle": "key1jp",
+   "avatar": "https://pbs.twimg.com/profile_images/1591957790410563587/_yqOhKHL_normal.jpg",
+   "text": "これ、めっちゃ最初にトークン消費多くて気づいたんだけど、定期チェック系はまずスクリプトで。必要な条件を満たした場合のみエージェントを起こす型をAGENTS.mdに書いとくとよいです。\nなんかわからんけど、何も言わないと全部エージェントでやろうとする。",
+   "images": [],
+   "video": false,
+   "postedAt": "2026-12-23T00:19:57.000Z",
+   "savedAt": "2026-12-23T08:25:00.586Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2135361191538987422",
    "url": "https://x.com/happy_modeling/status/2135361191538987422",
    "author": "ModelingHappy",
