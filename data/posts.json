@@ -88,6 +88,23 @@
  ],
  "posts": [
   {
+   "id": "2135676901196972492",
+   "url": "https://x.com/giaaibusi/status/2135676901196972492",
+   "author": "ギア",
+   "handle": "giaaibusi",
+   "avatar": "https://pbs.twimg.com/profile_images/2105266295872868352/adW6n-X8_normal.jpg",
+   "text": "2,000超えのポーズ集 無料公開！\n\n・マネキン\n・深度マップ\n・OpenPose骨格+Canny線画\nMCPまで完備\n\nChatGPTやComfyUIで\n「この画像のポーズに変更して」\nと言うだけでポーズ変更できます",
+   "images": [
+    "https://pbs.twimg.com/amplify_video_thumb/2135676871945879552/img/cuvKN_JP2qmR3dSr.jpg"
+   ],
+   "video": true,
+   "postedAt": "2026-12-23T10:00:26.000Z",
+   "savedAt": "2026-12-24T02:47:35.820Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2135749770635604441",
    "url": "https://x.com/Uratori_Syosetu/status/2135749770635604441",
    "author": "裏通り小説倶楽部＠新ロゴ！",
