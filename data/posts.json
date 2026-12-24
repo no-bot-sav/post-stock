@@ -88,6 +88,23 @@
  ],
  "posts": [
   {
+   "id": "2135731060206133664",
+   "url": "https://x.com/Jayx0086/status/2135731060206133664",
+   "author": "スキル図書館",
+   "handle": "Jayx0086",
+   "avatar": "https://pbs.twimg.com/profile_images/2135720876998103040/bCQAZGRI_normal.jpg",
+   "text": "Museに軽量ブラウザを入れたら、Webの取得が一気に速くなった。\n\n今まで、AIに動的なページを取らせるたびに、重たいChromeを丸ごと立ち上げてた。\nメモリは食われる。最後は取得に失敗する。\n\n「Lightpanda」なら、話が違う。\nZigでゼロから書き直した、AI Agent専用のブラウザ。API Key不要。\nMuse、Claude Code、Codex、Cursor、全部に入れられる。\nhttps://github.com/lightpanda-io/browser…\n\n速さ、実測でこうなった。\nLightpandaは0.05秒。\nPlaywrightは0.47秒。\nChrome Headlessは1.5秒。\n\n軽さも、別次元。\nブラウザ全体でたった7MB。\nChromeの700MB以上と比べたら、もう違う世界の話。\n\nデータはサーバーに上げない。全部ローカルで処理する。\nだから、安心して使える。\n\n普段、AIにWebページをまとめて取らせたり、データを追って自動化したりしてる人は、すぐ入れてみて。\n皆んなは、まずどんなデータを取らせてみたい？",
+   "images": [
+    "https://pbs.twimg.com/card_img/2134696939732267009/faxPDopF?format=jpg&name=800x419"
+   ],
+   "video": false,
+   "postedAt": "2026-12-23T13:35:39.000Z",
+   "savedAt": "2026-12-24T02:55:11.343Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2135870516062040160",
    "url": "https://x.com/okapi_fukugyo/status/2135870516062040160",
    "author": "おかぴ🦒⚡️｜AIニュース解説",
