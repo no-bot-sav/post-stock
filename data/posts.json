@@ -84,6 +84,10 @@
   {
    "id": "cmxyf3cxb",
    "name": "あとでダウンロード"
+  },
+  {
+   "id": "cmy2bsj08",
+   "name": "見たい・読みたい"
   }
  ],
  "posts": [
@@ -98,7 +102,7 @@
    "video": false,
    "postedAt": "2026-12-24T16:03:56.000Z",
    "savedAt": "2026-12-25T01:42:11.225Z",
-   "category": "inbox",
+   "category": "cmy2bsj08",
    "read": false,
    "readAt": null
   },
