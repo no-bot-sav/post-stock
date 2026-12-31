@@ -92,6 +92,21 @@
  ],
  "posts": [
   {
+   "id": "2138245425849389387",
+   "url": "https://x.com/Muzily03/status/2138245425849389387",
+   "author": "みちくさ",
+   "handle": "Muzily03",
+   "avatar": "https://pbs.twimg.com/profile_images/2133075111846805504/HD3ogEQQ_200x200.jpg",
+   "text": "Museって日常使いはめちゃくちゃ快適なんだけど、単体の賢さや重い処理だとちょっと物足りない場面もあるよね。\n\nそこでGoogle公式が出してる「Gemini API CLI」を噛ませると、一気に化ける。\n\nやり方は簡単で、この投稿ごとMuseに投げて\n「Gemini API CLIを入れて、無料APIキーの設定手順までまとめて。あとはよしなに」\nって言うだけ。AIが勝手に自分をアップグレードし始める。\n\nこれを入れると何が嬉しいかというと、\n\n・分厚いPDFや長文資料を、そのままMuseに投げて読ませられる\n・YouTube動画の中身チェックや音声の文字起こし、画像・動画まわりの処理もまとめて任せられる\n・ちょっと重い調べものや分析だけ、裏でGeminiに外注できる\n・Google AI Studioの無料枠で試せるので、お財布にも優しい\n\n要は「普段の相棒やメモリ管理はMuse、力仕事だけGemini」っていういいとこ取りができるんだよね。\n\nいちいち別タブ開いてツールを行き来する手間がなくなるだけでも、普段の作業がだいぶ楽になるはず。\n\nhttps://github.com/google-gemini/gemini-api-cli",
+   "images": [],
+   "video": false,
+   "postedAt": "2026-12-30T12:06:50.000Z",
+   "savedAt": "2026-12-31T00:55:24.862Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2138221080947110040",
    "url": "https://x.com/m_m_arena/status/2138221080947110040",
    "author": "グループMMA",
