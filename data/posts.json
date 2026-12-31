@@ -92,6 +92,23 @@
  ],
  "posts": [
   {
+   "id": "2138200922299744535",
+   "url": "https://x.com/yamada_ai_tech/status/2138200922299744535",
+   "author": "山田",
+   "handle": "yamada_ai_tech",
+   "avatar": "https://abs.twimg.com/sticky/default_profile_images/default_profile_normal.png",
+   "text": "Museは便利ですが、無料で使い続けるには、トークン消費を抑える設計が必要です\n\nポイントは、決まった処理はプログラムに任せて、AIには考える仕事だけをさせることです\n\nこの画像をMuseに渡せば、セットアップしてくれます",
+   "images": [
+    "https://pbs.twimg.com/media/Haxmzp2aUAAC6ha?format=jpg&name=large"
+   ],
+   "video": false,
+   "postedAt": "2026-12-30T09:10:00.000Z",
+   "savedAt": "2026-12-31T08:33:57.701Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2138165997638914490",
    "url": "https://x.com/boooogifq/status/2138165997638914490",
    "author": "boooo",
