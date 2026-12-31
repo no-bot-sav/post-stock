@@ -92,6 +92,23 @@
  ],
  "posts": [
   {
+   "id": "2138462444200861933",
+   "url": "https://x.com/ytb_at_twt/status/2138462444200861933",
+   "author": "ytb",
+   "handle": "ytb_at_twt",
+   "avatar": "https://pbs.twimg.com/profile_images/871353974661668864/gsFfYmpG_normal.jpg",
+   "text": "国会図書館の個人送信で読める縦書きの本を、電子書籍リーダーで読める縦書き EPUB にする変換器を公開しました。\nNDLOCR-Lite の行の座標から組むので、詩の行や戯曲の台詞が崩れず、目次・挿絵・表紙も付きます。\nMIT ライセンス。",
+   "images": [
+    "https://pbs.twimg.com/card_img/2138462445983449088/2EKOgkPQ?format=jpg&name=800x419"
+   ],
+   "video": false,
+   "postedAt": "2026-12-31T02:29:12.000Z",
+   "savedAt": "2026-12-31T08:36:36.861Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2138200922299744535",
    "url": "https://x.com/yamada_ai_tech/status/2138200922299744535",
    "author": "山田",
