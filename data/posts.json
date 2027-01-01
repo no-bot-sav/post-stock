@@ -92,6 +92,21 @@
  ],
  "posts": [
   {
+   "id": "2138764638947070309",
+   "url": "https://x.com/Keyio66/status/2138764638947070309",
+   "author": "Keyi",
+   "handle": "Keyio66",
+   "avatar": "https://pbs.twimg.com/profile_images/2135552779741749248/A3rEFEax_200x200.png",
+   "text": "元日のうちにMuseやCodexの2026年ログを振り返るなら、無料オープンソースSkill ai-karute がかなり面白い。\n\n1年分のAI対話ログから、自分の判断クセ・AIに対するMBTI 16タイプ・2027年の行動計画まで一気に診断してくれるMITライセンスのツール。\n\n個人用とSNS公開用を完全に分けて出力してくれる設計が実用👇\n\n・自分専用の全7章A4 PDFレポート（改善点や思考のクセを本音で分析）\n・X投稿用の19秒名刺動画MP4＋画像5枚（未公開案件や個人情報は自動除外）\n・統計はローカル実行、CLIを使わない場合はPROMPT.mdをMuseにそのまま貼って試せる\n\n導入コマンド\nnpx skills add yebisu0529-ship-it/ai-karute --skill ai-karute\n\nGitHub\nhttps://github.com/yebisu0529-ship-it/ai-karute\n\nMuse向けプロンプト原文\nhttps://github.com/yebisu0529-ship-it/ai-karute/blob/main/PROMPT.md\n\nhttps://x.com/studio_yebisu/status/2138608853411594654",
+   "images": [],
+   "video": false,
+   "postedAt": "2026-12-31T22:30:00.000Z",
+   "savedAt": "2027-01-01T11:53:57.261Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2138834761095504156",
    "url": "https://x.com/studioQNR/status/2138834761095504156",
    "author": "TRPG情報！幻ラヂオ/カズま / Kazuma",
