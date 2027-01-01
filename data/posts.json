@@ -92,6 +92,23 @@
  ],
  "posts": [
   {
+   "id": "2135985035035771005",
+   "url": "https://x.com/tetumemo/status/2135985035035771005",
+   "author": "テツメモ｜AI図解×検証｜Newsletter",
+   "handle": "tetumemo",
+   "avatar": "https://pbs.twimg.com/profile_images/1740572915685584896/7nsuwNFv_normal.jpg",
+   "text": "📝あ〜、これもMuseのトークン消費を抑えるための秘訣ですね！早速私もポストを投げてMuseにチェックしてもらってます！\n\nayumaさんが、Museに監視を頼んだ時に始まるポーリングの代金を確かめた。見張りのたびにゼロから立ち上がるので、頻度がそのままトークン消費になる",
+   "images": [
+    "https://pbs.twimg.com/media/HaSLEekbIAAepMU?format=jpg&name=large"
+   ],
+   "video": false,
+   "postedAt": "2026-12-24T06:24:51.000Z",
+   "savedAt": "2027-01-01T11:28:47.981Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2136039415726391575",
    "url": "https://x.com/up___art/status/2136039415726391575",
    "author": "あーと",
