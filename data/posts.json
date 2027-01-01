@@ -92,6 +92,23 @@
  ],
  "posts": [
   {
+   "id": "2134492880203133350",
+   "url": "https://x.com/kalipusitkk/status/2134492880203133350",
+   "author": "0x保安Jun👮",
+   "handle": "kalipusitkk",
+   "avatar": "https://pbs.twimg.com/profile_images/2126557230460006400/eaQPMOAV_normal.jpg",
+   "text": "Museで無料ツールを揃えれば、有料ソフトへの課金はこれだけで丸ごと置き換えられます 🤯🚀\n\n背景透過、文字起こし、動画保存、動画編集まで、全部それぞれサブスク契約していませんか？実はこれらの作業、Museに無料のオープンソースを入れれば0円でこなせます：\n\n1️⃣ rembg、Canvaプロなど有料背景透過の代わり\nECの商品画像やアイコンの背景をワンクリックで透過。一括処理できるので、1枚ずつ手作業する手間がいりません。\nhttps://github.com/danielgatis/rembg…\n\n2️⃣ faster-whisper、Nottaなど有料文字起こしの代わり\n会議の録音やインタビューをタイムスタンプ付きでまるごとテキスト化。ローカル実行なので、分単位の課金はかかりません。\nhttps://github.com/SYSTRAN/faster-whisper…\n\n3️⃣ yt-dlp、4K Video Downloaderなど有料動画保存ソフトの代わり\nYouTubeの動画や字幕をサクッと保存して、そのままMuseに要約まで任せられます。\nhttps://github.com/yt-dlp/yt-dlp\n\n4️⃣ ffmpeg-skill、CapCut ProやFilmoraなど有料編集ソフトの代わり\nカット、結合、字幕入れ、形式変換まで、ひとこと頼むだけでMuseが仕上げてくれます。\nhttps://github.com/kajisho5/ffmpeg-skill…\n\n5️⃣ DuckDB、Tableauなど高額なデータ分析ツールの代わり\nフォルダに溜まった表データを直接集計・検索できて、高い分析ソフトなしで完結します。\nhttps://github.com/duckdb/duckdb\n\n6️⃣ gallery-dl、Eagleなど有料素材管理ツールの代わり\n各サイトに保存した画像をまとめてオフラインのライブラリへ回収し、自動でフォルダ分けまで済ませます。\nhttps://github.com/mikf/gallery-dl\n\n迷ったらこの組み合わせ：EC運営なら rembg、発信や動画制作なら yt-dlp と faster-whisper を入れればOK。\n\nリンクをMuseに送って「インストールして」と伝えるだけ。あとは全部お任せで完了します。",
+   "images": [
+    "https://pbs.twimg.com/card_img/2138292922412105728/57wQR_bW?format=jpg&name=800x419"
+   ],
+   "video": false,
+   "postedAt": "2026-12-20T03:35:34.000Z",
+   "savedAt": "2027-01-01T11:39:51.892Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2135661700305346652",
    "url": "https://x.com/furipapa_blog/status/2135661700305346652",
    "author": "ふりパパ",
