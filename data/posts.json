@@ -92,6 +92,25 @@
  ],
  "posts": [
   {
+   "id": "w1cgiuo9c4s3",
+   "type": "web",
+   "url": "https://ufo7.net/",
+   "title": "UFO七不思議",
+   "author": "UFO七不思議",
+   "handle": "ufo7.net",
+   "avatar": "https://ufo7.net/favicon.ico",
+   "text": "空に浮かぶ謎、その答えはまだ見つかっていない。",
+   "images": [
+    "https://ufo7.net/brand/ogp_17958a.jpg"
+   ],
+   "video": false,
+   "postedAt": "",
+   "savedAt": "2027-01-01T10:35:33.331Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2137469402505424942",
    "url": "https://x.com/mahiru8sh_game/status/2137469402505424942",
    "author": "京りんご/Ringo Miyako🍎スパイガジェット",
