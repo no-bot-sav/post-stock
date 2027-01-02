@@ -92,6 +92,23 @@
  ],
  "posts": [
   {
+   "id": "2138593760871104566",
+   "url": "https://x.com/Keyio66/status/2138593760871104566",
+   "author": "Keyi",
+   "handle": "Keyio66",
+   "avatar": "https://pbs.twimg.com/profile_images/2135552779741749248/A3rEFEax_normal.png",
+   "text": "Museに野良Skillをそのまま入れている人、一度NVIDIA公式のセキュリティスキャナを通した方がいい。\n\nGitHubで星が多いからといって確認せず入れると、プロンプトインジェクションやローカルの環境変数・APIキーを抜き取る罠が混ざっていることがある。",
+   "images": [
+    "https://pbs.twimg.com/card_img/2138227505178046464/wu4-16Hk?format=jpg&name=800x419"
+   ],
+   "video": false,
+   "postedAt": "2026-12-31T11:11:00.000Z",
+   "savedAt": "2027-01-02T07:35:40.755Z",
+   "category": "inbox",
+   "read": false,
+   "readAt": null
+  },
+  {
    "id": "2138771399951151179",
    "url": "https://x.com/SHUN77222218/status/2138771399951151179",
    "author": "ボスねこ㌠",
